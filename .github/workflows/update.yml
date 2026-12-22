@@ -4,6 +4,12 @@ name: Update VPN Gate Servers
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'update_servers.py'
+      - '.github/workflows/update.yml'
 
 permissions:
   contents: write
@@ -11,6 +17,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
