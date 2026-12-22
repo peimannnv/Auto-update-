@@ -35,6 +35,7 @@ servers = []
 for row in reader:
     try:
         host = (row.get("#HostName") or row.get("HostName") or "").strip()
+        hostname = host if host.endswith(".opengw.net") else host + ".opengw.net"
         ip = (row.get("IP") or "").strip()
         country = (row.get("CountryLong") or "").strip()
         ping = int(row.get("Ping") or 0)
