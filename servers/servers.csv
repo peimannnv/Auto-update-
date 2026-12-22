@@ -1,11 +1,11 @@
 host,hostname,ip,country,ping,speed,score
-vpn802410318,vpn802410318.opengw.net,64.44.31.151,United States,3,583040953,792407
-public-vpn-198,public-vpn-198.opengw.net,219.100.37.178,Japan,8,873737790,2586353
-public-vpn-105,public-vpn-105.opengw.net,219.100.37.85,Japan,8,418260151,2270789
-public-vpn-219,public-vpn-219.opengw.net,219.100.37.206,Japan,8,214343809,1728682
-public-vpn-235,public-vpn-235.opengw.net,219.100.37.171,Japan,9,208636088,2498544
-public-vpn-182,public-vpn-182.opengw.net,219.100.37.177,Japan,12,977071963,2626339
-laud,laud.opengw.net,115.179.206.241,Japan,14,299816033,1166274
-public-vpn-133,public-vpn-133.opengw.net,219.100.37.91,Japan,14,220983656,2755387
-public-vpn-257,public-vpn-257.opengw.net,219.100.37.208,Japan,17,468576816,1227896
-public-vpn-81,public-vpn-81.opengw.net,219.100.37.28,Japan,17,236462521,1900311
+vpn981204829,vpn981204829.opengw.net,150.40.105.12,Croatia (LOCAL Name: Hrvatska),1,159993828,388228
+vpn802410318,vpn802410318.opengw.net,64.44.31.151,United States,3,541151625,861861
+public-vpn-131,public-vpn-131.opengw.net,219.100.37.64,Japan,9,214019159,1545429
+public-vpn-203,public-vpn-203.opengw.net,219.100.37.164,Japan,10,694571296,2878230
+public-vpn-197,public-vpn-197.opengw.net,219.100.37.211,Japan,10,296580753,1691348
+public-vpn-204,public-vpn-204.opengw.net,219.100.37.181,Japan,11,352743118,2330670
+public-vpn-76,public-vpn-76.opengw.net,219.100.37.50,Japan,12,902698411,1884073
+public-vpn-261,public-vpn-261.opengw.net,219.100.37.192,Japan,13,202246344,2627557
+laud,laud.opengw.net,115.179.206.241,Japan,14,518031864,1193386
+public-vpn-257,public-vpn-257.opengw.net,219.100.37.208,Japan,14,440045310,1933937
