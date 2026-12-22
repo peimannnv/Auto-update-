@@ -1,7 +1,5 @@
 import csv
 import io
-import json
-import base64
 import os
 import requests
 
@@ -11,76 +9,68 @@ MAX_SERVERS = 10
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-response = requests.get(API_URL, timeout=40)
+response = requests.get(
+    API_URL,
+    timeout=40,
+    headers={"User-Agent": "Mozilla/5.0"}
+)
 response.raise_for_status()
 
 text = response.content.decode("utf-8-sig", errors="replace")
-lines = [line for line in text.splitlines() if not line.startswith("*")]
+
+lines = [
+    line for line in text.splitlines()
+    if line.strip() and not line.startswith("*")
+]
+
+if not lines:
+    raise RuntimeError("VPN Gate returned an empty response")
 
 reader = csv.DictReader(io.StringIO("\n".join(lines)))
+
+print("CSV columns:", reader.fieldnames)
+
 servers = []
 
 for row in reader:
     try:
-        host = row.get("HostName", "").strip()
-        ping = int(row.get("Ping", "0") or 0)
-        speed = int(row.get("Speed", "0") or 0)
-        port = "443"
+        host = (row.get("HostName") or "").strip()
+        ping = int(row.get("Ping") or 0)
+        speed = int(row.get("Speed") or 0)
+        country = (row.get("CountryLong") or "").strip()
+        score = int(row.get("Score") or 0)
 
         if not host or ping <= 0 or speed <= 0:
             continue
 
         servers.append({
             "host": host,
+            "country": country,
             "ping": ping,
             "speed": speed,
-            "country": row.get("CountryLong", ""),
-            "score": int(row.get("Score", "0") or 0)
+            "score": score
         })
+
     except (ValueError, TypeError):
         continue
 
 servers.sort(
-    key=lambda s: (
-        -s["score"],
-        s["ping"],
-        -s["speed"]
-    )
+    key=lambda s: (s["ping"], -s["speed"])
 )
 
 selected = servers[:MAX_SERVERS]
 
 if not selected:
-    raise RuntimeError("No valid VPN Gate servers found")
+    raise RuntimeError(
+        "No valid servers. Check the CSV columns printed above."
+    )
 
-profiles = []
-
-for i, server in enumerate(selected, 1):
-    profiles.append({
-        "name": f"VPN Gate {i} - {server['country']}",
-        "server": server["host"],
-        "port": "443",
-        "proto": 1,
-        "hub": "vpngate",
-        "username": "vpn",
-        "password": base64.b64encode(b"vpn").decode(),
-        "passwordType": 0,
-        "authType": 0,
-        "tlsCheck": True,
-        "autoReconnect": True,
-        "autoUpgrade": True
-    })
-
-profile_file = {
-    "encrypted": False,
-    "version": 1,
-    "profiles": profiles
-}
-
-with open(f"{OUTPUT_DIR}/vpngate.vpn", "w", encoding="utf-8") as f:
-    json.dump(profile_file, f, ensure_ascii=False, indent=2)
-
-with open(f"{OUTPUT_DIR}/servers.csv", "w", newline="", encoding="utf-8") as f:
+with open(
+    f"{OUTPUT_DIR}/servers.csv",
+    "w",
+    newline="",
+    encoding="utf-8"
+) as f:
     writer = csv.DictWriter(
         f,
         fieldnames=["host", "country", "ping", "speed", "score"]
@@ -88,4 +78,4 @@ with open(f"{OUTPUT_DIR}/servers.csv", "w", newline="", encoding="utf-8") as f:
     writer.writeheader()
     writer.writerows(selected)
 
-print(f"Created {len(profiles)} VPN profiles")
+print(f"Successfully saved {len(selected)} servers")
