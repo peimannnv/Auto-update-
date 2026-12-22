@@ -34,7 +34,7 @@ servers = []
 
 for row in reader:
     try:
-        host = (row.get("HostName") or "").strip()
+        host = (row.get("#HostName") or row.get("HostName") or "").strip()
         ping = int(row.get("Ping") or 0)
         speed = int(row.get("Speed") or 0)
         country = (row.get("CountryLong") or "").strip()
