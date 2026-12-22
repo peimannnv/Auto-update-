@@ -46,8 +46,9 @@ for row in reader:
             continue
 
         servers.append({
-            "host": host,
-            "ip": ip,
+        "host": host,
+        "hostname": hostname,
+        "ip": ip,
             "country": country,
             "ping": ping,
             "speed": speed,
@@ -72,7 +73,7 @@ with open(
 ) as f:
     writer = csv.DictWriter(
         f,
-        fieldnames=["host", "ip", "country", "ping", "speed", "score"]
+        fieldnames=["host", "hostname", "ip", "country", "ping", "speed", "score"]
     )
     writer.writeheader()
     writer.writerows(selected)
