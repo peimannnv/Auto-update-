@@ -1,4 +1,5 @@
 
+import json
 import csv
 import io
 import os
@@ -142,3 +143,39 @@ print(f"Successfully saved {len(selected)} SSTP servers on port 443")
 for server in selected:
     print(server["hostname"], server["country"], server["ping"])
 
+# Create an SSTP Connect profile for the best server
+best = selected[0]
+
+profile = {
+    "natt": False,
+    "autoReconnect": True,
+    "udpAccel": False,
+    "server": best["hostname"],
+    "maxTCP": 2,
+    "proto": 1,
+    "name": "VPN Gate Auto",
+    "logLevel": 0,
+    "disableOldTLS": False,
+    "sleepAction": 1,
+    "tlsCheck": True,
+    "authType": 0,
+    "defaultRoute": True,
+    "randomIID": False,
+    "stayAwake": False,
+    "port": "443",
+    "hub": "vpngate",
+    "ondemand": False,
+    "autoUpgrade": True,
+    "tunnelIPVersion": 0
+}
+
+vpn_data = {
+    "profiles": [profile],
+    "version": 1,
+    "encrypted": False
+}
+
+with open(f"{OUTPUT_DIR}/vpngate.vpn", "w", encoding="utf-8") as f:
+    json.dump(vpn_data, f, ensure_ascii=False, separators=(",", ":"))
+
+print("Successfully created SSTP Connect profile:", best["hostname"])
