@@ -70,7 +70,7 @@ seen = set()
 for tr in soup.find_all("tr"):
     row_text = " ".join(tr.stripped_strings)
 
-       match = sstp_pattern.search(row_text)
+    match = sstp_pattern.search(row_text)
     if not match:
         continue
 
