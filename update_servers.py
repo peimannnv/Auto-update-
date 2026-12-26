@@ -75,7 +75,9 @@ for tr in soup.find_all("tr"):
         continue
 
     sstp_hostname = match.group(1).strip()
-
+    
+if sstp_hostname.lower() == "opengw.opengw.net":
+    continue
     # No suffix means the default SSTP port 443
     if ":" in sstp_hostname:
         port = int(sstp_hostname.rsplit(":", 1)[1])
