@@ -1,11 +1,11 @@
 host,hostname,ip,country,ping,speed,score
-public-vpn-145,public-vpn-145.opengw.net,219.100.37.118,Japan,8,758259816,2446168
-public-vpn-117,public-vpn-117.opengw.net,219.100.37.61,Japan,8,276713342,1921588
-public-vpn-215,public-vpn-215.opengw.net,219.100.37.174,Japan,8,259421013,1759028
-public-vpn-161,public-vpn-161.opengw.net,219.100.37.122,Japan,9,248533373,1416923
-public-vpn-53,public-vpn-53.opengw.net,219.100.37.225,Japan,10,276524805,1685919
-public-vpn-90,public-vpn-90.opengw.net,219.100.37.55,Japan,13,364540174,3084317
-public-vpn-233,public-vpn-233.opengw.net,219.100.37.173,Japan,16,286445218,1242136
-public-vpn-163,public-vpn-163.opengw.net,219.100.37.126,Japan,17,245224038,2711281
-public-vpn-211,public-vpn-211.opengw.net,219.100.37.168,Japan,19,274424174,2219386
-public-vpn-114,public-vpn-114.opengw.net,219.100.37.60,Japan,22,271470525,2233944
+vpn234335461,vpn234335461.opengw.net,193.7.203.190,Netherlands,1,298695801,375766
+vpn962496160,vpn962496160.opengw.net,150.40.105.24,Croatia (LOCAL Name: Hrvatska),1,236461477,360152
+public-vpn-208,public-vpn-208.opengw.net,219.100.37.166,Japan,9,243699707,2408045
+public-vpn-97,public-vpn-97.opengw.net,219.100.37.83,Japan,12,543798470,2643881
+public-vpn-183,public-vpn-183.opengw.net,219.100.37.161,Japan,13,391664254,2591062
+laud,laud.opengw.net,115.179.206.241,Japan,15,211371721,1415010
+public-vpn-253,public-vpn-253.opengw.net,219.100.37.207,Japan,16,181232292,2463441
+public-vpn-219,public-vpn-219.opengw.net,219.100.37.206,Japan,17,192474382,2772122
+public-vpn-75,public-vpn-75.opengw.net,219.100.37.24,Japan,19,328389036,2441619
+public-vpn-261,public-vpn-261.opengw.net,219.100.37.192,Japan,20,250812146,2653927
