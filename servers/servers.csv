@@ -1,11 +1,11 @@
 host,hostname,ip,country,ping,speed,score
-vpn234335461,vpn234335461.opengw.net,193.7.203.190,Netherlands,1,298695801,375766
-vpn962496160,vpn962496160.opengw.net,150.40.105.24,Croatia (LOCAL Name: Hrvatska),1,236461477,360152
-public-vpn-208,public-vpn-208.opengw.net,219.100.37.166,Japan,9,243699707,2408045
-public-vpn-97,public-vpn-97.opengw.net,219.100.37.83,Japan,12,543798470,2643881
-public-vpn-183,public-vpn-183.opengw.net,219.100.37.161,Japan,13,391664254,2591062
-laud,laud.opengw.net,115.179.206.241,Japan,15,211371721,1415010
-public-vpn-253,public-vpn-253.opengw.net,219.100.37.207,Japan,16,181232292,2463441
-public-vpn-219,public-vpn-219.opengw.net,219.100.37.206,Japan,17,192474382,2772122
-public-vpn-75,public-vpn-75.opengw.net,219.100.37.24,Japan,19,328389036,2441619
-public-vpn-261,public-vpn-261.opengw.net,219.100.37.192,Japan,20,250812146,2653927
+public-vpn-97,public-vpn-97.opengw.net,219.100.37.83,Japan,10,911398546,2208418
+public-vpn-239,public-vpn-239.opengw.net,219.100.37.189,Japan,10,310111931,2107425
+public-vpn-241,public-vpn-241.opengw.net,219.100.37.182,Japan,11,613856478,1353024
+public-vpn-253,public-vpn-253.opengw.net,219.100.37.207,Japan,11,428071262,1739858
+public-vpn-133,public-vpn-133.opengw.net,219.100.37.91,Japan,11,360497199,2407004
+public-vpn-215,public-vpn-215.opengw.net,219.100.37.174,Japan,14,392930404,1168239
+public-vpn-161,public-vpn-161.opengw.net,219.100.37.122,Japan,15,369778947,2501304
+public-vpn-156,public-vpn-156.opengw.net,219.100.37.95,Japan,17,338812149,1442977
+public-vpn-231,public-vpn-231.opengw.net,219.100.37.188,Japan,18,330136884,2827531
+public-vpn-129,public-vpn-129.opengw.net,219.100.37.103,Japan,20,301540364,2783271
